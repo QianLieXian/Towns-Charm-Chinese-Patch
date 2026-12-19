@@ -11,13 +11,48 @@ for(let j=0;j<n;j++){
  let b=off+30+d.readUInt16LE(off+26)+d.readUInt16LE(off+28)
  if(!/^META-INF\/(?:MANIFEST\.MF|[^/]+\.(SF|RSA|DSA|EC))$/i.test(name)){
  list.set(name,{c:Buffer.from(d.subarray(p,next)),raw:d.subarray(b,b+len)})
- if(name.startsWith('assets/')&&/project\.binary$|\.en\.translation$|\.import$|\.dtl$|\.dialogue$|\.dialogue-.*\.tres$|\/(info_popup|guide|gallery_choice_popup)\.gdc$|\.rpyc$/.test(name)){
+ if(name.startsWith('assets/')&&/assets\.sparsepck$|project\.binary$|\.en\.translation$|\.import$|\.dtl$|\.dialogue$|\.dialogue-.*\.tres$|\/(info_popup|guide|gallery_choice_popup)\.gdc$|\.rpyc$/.test(name)){
  const k=name.slice(7),buf=d.subarray(b,b+len)
  original[k]=files[k]=method===8?z.inflateRawSync(buf):Buffer.from(buf)
  }}
  p=next
 }
 require('./modify')(files,hash)
+function rebuildIndex(){
+ const key='assets.sparsepck',b=Buffer.from(files[key]),p=Number(b.readBigUInt64LE(32))
+ if(b.toString('ascii',0,4)!=='GDPC'||b.readUInt32LE(4)!==3||b.readUInt32LE(20)!==6)throw Error('Unsupported Godot asset index')
+ const n=b.readUInt32LE(p),seen=new Set()
+ let off=p+4,updated=0
+ for(let i=0;i<n;i++){
+  const l=b.readUInt32LE(off),name=b.toString('utf8',off+4,off+4+l).replace(/\0+$/,'')
+  off+=4+l
+  if(seen.has(name)||!list.has('assets/'+name))throw Error('Unexpected index entry '+name)
+  seen.add(name)
+  const v=files[name]
+  if(v&&!original[name].equals(v)){
+    b.writeBigUInt64LE(BigInt(v.length),off+8)
+    crypto.createHash('md5').update(v).digest().copy(b,off+16)
+    updated++
+  }
+  off+=36
+ }
+ if(off!==b.length||seen.has('cn.gd')||!files['cn.gd'])throw Error('Unexpected Godot directory layout')
+ for(const k of Object.keys(files))if(k!==key&&k!=='cn.gd'&&!seen.has(k))throw Error('Missing entry '+k)
+ const v=files['cn.gd'],record=Buffer.alloc(48)
+ record.writeUInt32LE(8);record.write('cn.gd',4);record.writeBigUInt64LE(BigInt(v.length),20)
+ crypto.createHash('md5').update(v).digest().copy(record,28)
+ b.writeUInt32LE(n+1,p)
+ files[key]=Buffer.concat([b,record])
+ console.log('Godot sparse index entries updated:',updated,'added: 1')
+}
+rebuildIndex()
+
+const cl=list.get('assets/_cl_')
+if(!cl||cl.c.readUInt16LE(10)!==0||cl.raw.readUInt32LE(0)!==6)throw Error('Unexpected Android arguments')
+const word=x=>{const b=Buffer.alloc(4);b.writeUInt32LE(x);return b}
+const extra=['--rendering-method','gl_compatibility','--rendering-driver','opengl3']
+files['_cl_']=Buffer.concat([word(6+extra.length),cl.raw.subarray(4),...extra.flatMap(t=>[word(Buffer.byteLength(t)),Buffer.from(t)])])
+
 let changes=0
 for(let [k,v] of Object.entries(files)){
  if(original[k]?.equals(v))continue

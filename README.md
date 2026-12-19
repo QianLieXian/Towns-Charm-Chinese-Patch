@@ -6,9 +6,11 @@
 
 游戏更新后，我可能没法及时跟进汉化。如果新版本用不了补丁，或发现漏译、错译，欢迎[提交 Issue](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/issues/new)。请写明游戏版本、补丁版本和遇到问题的位置，有截图更好。请勿上传游戏本体或存档。
 
+**2026-12-20 · 安卓修复版 v1.0.1**　同步更新 Godot 资源索引，修复中文资源被截断引起的启动异常。启动时采用 OpenGL ES 3 兼容渲染，避免部分设备的 Vulkan 黑屏。 已在 Android 14 雷电模拟器进入游戏主菜单，未做全流程测试。Windows 补丁保持不变。请使用原版 APK 重新打补丁，沿用上次的本机密钥可覆盖安装旧汉化版。建议先备份存档。
+
 ## Android 版 · 0.10.1
 
-1. 在 **Windows x64 电脑** 上下载 [Towns-Charm-Android-ZH-CN.bat](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/releases/download/v1.0.0/Towns-Charm-Android-ZH-CN.bat)，与对应的原版 APK 放在同一可写文件夹。不要在手机上运行 BAT。
+1. 在 **Windows x64 电脑** 上下载 [Towns-Charm-Android-ZH-CN.bat](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/releases/download/v1.0.1/Towns-Charm-Android-ZH-CN.bat)，与对应的原版 APK 放在同一可写文件夹。不要在手机上运行 BAT。
 2. 安装 [JDK 17 或更高版本](https://adoptium.net/temurin/releases/)，确保命令行能运行 java 和 keytool。双击 BAT。缺少 Node.js 24 或 Android Build Tools 35.0.0 时，可按提示输入 y 下载并校验。建议预留 4 GB 空间。
 3. 看到 OK 后，把同目录的 **Towns-Charm-0.10.1-ZH-CN.apk** 传到手机安装。原版 APK 保持不变。此补丁不含游戏、签名私钥或存档。
 
@@ -16,7 +18,7 @@
 
 适配的原版 APK SHA-256 为 **4d9b34126e14d772c58168f8bedd3ce74e2218b80b040467fca0a01073da605c**。
 
-安卓 BAT SHA-256 为 **5ed329525e98e89677b5aed6921a5f618e3f6557908626beeb6700ccc81be26f**。
+安卓 BAT SHA-256 为 **d6c727bf1a919f470473a30e7f3c1632f474fe1b700b8ba97e2d86aff0088a89**。
 
 已验证打包、签名和对齐，未在安卓真机上完整试玩。
 
