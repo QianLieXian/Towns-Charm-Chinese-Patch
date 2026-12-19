@@ -2,7 +2,9 @@
 
 3,417 条语言表记录，覆盖主线、角色互动和任务引导。同步处理时间线、对话气泡及部分好感度通知。保留 OpenGL 兼容启动参数。
 
-**适配版本**　Compatibility · Godot 4.6.2 · Windows x64 · 非官方汉化 · 仅限成年人
+**适配游戏版本 0.10.1 Compatibility** · Windows x64 · 汉化日期 2026-12-19 · 非官方汉化 · 仅限成年人
+
+游戏更新后，我可能没法及时跟进汉化。如果新版本用不了补丁，或发现漏译、错译，欢迎[提交 Issue](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/issues/new)。请写明游戏版本、补丁版本和遇到问题的位置，有截图更好。请勿上传游戏本体或存档。
 
 ## 下载与安装
 
