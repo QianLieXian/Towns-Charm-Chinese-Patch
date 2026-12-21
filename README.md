@@ -8,6 +8,8 @@
 
 **2026-12-20 · 安卓修复版 v1.0.1**　同步更新 Godot 资源索引，修复中文资源被截断引起的启动异常。启动时采用 OpenGL ES 3 兼容渲染，避免部分设备的 Vulkan 黑屏。 已在 Android 14 雷电模拟器进入游戏主菜单，未做全流程测试。Windows 补丁保持不变。请使用原版 APK 重新打补丁，沿用上次的本机密钥可覆盖安装旧汉化版。建议先备份存档。
 
+> **2026-12-21 更新：** 已收到此前报告闪退的玩家确认，安卓启动闪退已解决。安卓请使用 [v1.0.1 修复版](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/releases/tag/v1.0.1)，不用换新版 BAT。此反馈仅确认此前的启动问题，不代表所有机型或全流程已验证。
+
 ## Android 版 · 0.10.1
 
 1. 在 **Windows x64 电脑** 上下载 [Towns-Charm-Android-ZH-CN.bat](https://github.com/QianLieXian/Towns-Charm-Chinese-Patch/releases/download/v1.0.1/Towns-Charm-Android-ZH-CN.bat)，与对应的原版 APK 放在同一可写文件夹。不要在手机上运行 BAT。
